@@ -1,4 +1,4 @@
-# Copyright (C) 2018-2022  The Software Heritage developers
+# Copyright (C) 2018-2026  The Software Heritage developers
 # See the AUTHORS file at the top-level directory of this distribution
 # License: GNU General Public License version 3, or any later version
 # See top-level LICENSE file for more information
@@ -81,8 +81,8 @@ class GemspecMapping(DictMapping, SingleFileIntrinsicMapping):
         """
 
         def evaluator(node):
-            if isinstance(node, ast.Str):
-                return node.s
+            if isinstance(node, ast.Constant) and isinstance(node.value, str):
+                return node.value
             elif isinstance(node, ast.List):
                 res = []
                 for element in node.elts:
